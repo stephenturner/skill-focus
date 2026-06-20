@@ -19,7 +19,7 @@ The output is a numbered list organized under section headings, with bold key te
 
 **Option 1: Download ZIP**
 
-Click the green **Code** button at the top of this repo, then **Download ZIP**. Extract the ZIP and add the folder to your Claude skills directory.
+Click the green **Code** button at the top of this repo, then **Download ZIP**. Extract the ZIP and add the folder to your Claude skills directory. For Claude Code that is `~/.claude/skills/focus/` — the folder must be named `focus` to match the skill's `name`, so the file lands at `~/.claude/skills/focus/SKILL.md`.
 
 **Option 2: Releases**
 
@@ -32,7 +32,8 @@ Build a `.skill` file from the source code, then add it to your Claude skills as
 ```sh
 git clone https://github.com/stephenturner/skill-focus.git
 cd skill-focus
-zip -r focus.skill SKILL.md references/
+mkdir -p focus && cp SKILL.md focus/
+rm -f focus.skill && zip -r focus.skill focus
 ```
 
 ## Usage
@@ -44,7 +45,7 @@ Trigger the skill with any of:
 - "FOCUS summary"
 - "Use the focus method"
 
-It also triggers on requests for exhaustive or detail-preserving summaries where the user wants every key insight captured with supporting quotes.
+`/focus` works wherever skills can be slash-invoked by `name` (e.g. Claude Code); on Claude.ai the skill is selected automatically from the trigger phrases above. It also triggers on explicit requests for exhaustive, quote-preserving summaries — but not on ordinary "summarize this" requests.
 
 ## Example output format
 
